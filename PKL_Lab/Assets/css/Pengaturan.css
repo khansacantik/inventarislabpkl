@@ -1,0 +1,112 @@
+.main {
+  margin-left: 250px;
+  padding: 20px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-bottom: 25px;
+}
+
+.navbar input {
+  width: 260px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.section-title {
+  margin: 20px 0 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1d2939;
+}
+
+.settings-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  display: grid;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.settings-card label {
+  font-weight: 600;
+  color: #1d2939;
+}
+
+.settings-card input,
+.settings-card select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.clock-box {
+  font-size: 24px;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.jam-mapel-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px;
+}
+
+.jam-mapel-container li {
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.jam-mapel-input {
+  display: flex;
+  gap: 10px;
+}
+
+.jam-mapel-input input {
+  flex: 1;
+}
+
+.jam-mapel-input button {
+  padding: 10px 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-save {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}

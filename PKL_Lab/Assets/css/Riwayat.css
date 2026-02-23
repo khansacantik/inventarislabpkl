@@ -1,0 +1,152 @@
+/* Reset dan dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f4f6fa;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ==== MAIN LAYOUT ==== */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 250px);
+}
+
+/* ==== NAVBAR ==== */
+.navbar {
+  height: 70px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 35px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar h3 {
+  color: #1d2939;
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.navbar input {
+  width: 250px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-circle {
+  background: #4CAF50;
+  color: #fff;
+  font-weight: bold;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+}
+
+/* ==== CONTENT ==== */
+.content {
+  padding: 40px 60px;
+  overflow-y: auto;
+  flex: 1;
+  background: #f4f6fa;
+}
+
+.content h2 {
+  font-size: 22px;
+  color: #1d2939;
+  margin-bottom: 20px;
+}
+
+/* ==== TABEL ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: linear-gradient(90deg, #4CAF50, #1d2939);
+  color: #fff;
+  font-weight: 500;
+}
+
+td {
+  color: #333;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+  transition: 0.2s;
+}
+
+/* ==== STRUKTUR LAYOUT UTAMA ==== */
+body {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f6fa;
+}
+
+.main {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ==== FIX SIDEBAR AGAR GA NUTUPIN KONTEN ==== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+}
+
+.main {
+  margin-left: 250px; /* ngasih ruang biar ga ketiban sidebar */
+}
+
+/* biar responsif kalau dibuka dari hp */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+  .main {
+    margin-left: 0;
+  }
+}

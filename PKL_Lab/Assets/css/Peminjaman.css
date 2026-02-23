@@ -1,0 +1,398 @@
+/* =========================================================
+   Peminjaman Lab - AS Inventaris
+   Disesuaikan agar sejalan dengan tema global dashboard
+   ========================================================= */
+
+/* ========== VARIABEL WARNA ========== */
+:root {
+  --primary: #4CAF50;
+  --dark-bg: #1d2939;
+  --light-bg: #f4f6fa;
+  --text-dark: #333;
+  --card-bg: #fff;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+}
+
+/* ========== RESET & STRUKTUR DASAR ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 1. BODY SEBAGAI FLEX CONTAINER UTAMA */
+body {
+  background: var(--light-bg);
+  color: var(--text-dark);
+  display: flex; /* Mengatur layout menjadi 2 kolom: sidebar dan main */
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 2. SIDEBAR (Tidak diubah, hanya memastikan flex-shrink: 0) */
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  flex-shrink: 0; 
+  background: linear-gradient(180deg, #243b55, #141e30);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+/* 3. MAIN (mengambil sisa ruang di kanan) */
+.main {
+  flex: 1; /* Mengambil semua ruang yang tersisa */
+  display: flex;
+  flex-direction: column; /* Untuk menumpuk Navbar dan Content Area */
+  background: var(--light-bg);
+  min-height: 100vh;
+  /* Hapus margin-left: 250px! Sidebar sudah di handle oleh body flex */
+}
+
+/* 4. NAVBAR (Sticky di atas) */
+.navbar {
+  height: 70px;
+  background: var(--card-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 5. KONTEN AREA (Menggantikan main-content lama) */
+.content-area {
+  flex: 1; /* Mengambil sisa tinggi di bawah navbar */
+  padding: 30px 40px; /* Padding yang diinginkan */
+  overflow-y: auto;
+  background: var(--light-bg);
+}
+
+/* Hapus .main-content yang lama agar tidak konflik
+.main-content {
+  flex: 1;
+  margin-left: 250px; 
+  padding: 30px 40px;
+  overflow-y: auto;
+} */
+
+/* ===== Header atas (di dalam content-area) ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  color: var(--dark-bg);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.header-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-filter {
+  background: #64748b;
+}
+.btn-filter:hover {
+  background: #475569;
+}
+
+.btn-add {
+  background: var(--primary);
+}
+.btn-add:hover {
+  background: #43a047;
+}
+
+/* ===== Tabs status ===== */
+.status-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tab {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: var(--card-bg);
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+}
+
+.tab::after {
+  content: '(' attr(data-count) ')';
+  margin-left: 5px;
+  color: #94a3b8;
+  font-weight: normal;
+}
+
+.tab.active {
+  background: var(--dark-bg);
+  color: #fff;
+  border-color: var(--dark-bg);
+}
+
+.tab.approved {
+  color: var(--primary);
+}
+.tab.rejected {
+  color: var(--red);
+}
+
+/* ===== Daftar permintaan ===== */
+.request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Menambahkan margin-bottom agar scrollbar tidak terlalu mepet */
+  padding-bottom: 50px; 
+}
+
+.request-item {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Header tiap item */
+.request-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.class-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-right: 10px;
+}
+
+.status-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  margin-right: 8px;
+}
+
+.blacklist-tag {
+  background: var(--red);
+}
+.warning-tag {
+  background: var(--yellow);
+}
+.approved-tag {
+  background: var(--primary);
+}
+
+.status-indicator {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-indicator.pending {
+  color: var(--yellow);
+}
+.status-indicator.approved {
+  color: var(--primary);
+}
+
+/* ===== Detail tiap permintaan ===== */
+.request-details {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #e5e7eb;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.detail-group {
+  flex-basis: 48%;
+}
+
+.detail {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.detail .icon {
+  margin-right: 6px;
+}
+
+.damage-score {
+  font-weight: 600;
+}
+
+/* ===== Alert box ===== */
+.alert-box {
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  gap: 8px;
+}
+
+.alert-danger {
+  background: #fce7f3;
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+.alert-warning {
+  background: #fffbeb;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+}
+
+.alert-success {
+  background: #ecfdf5;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+/* ===== Tombol aksi ===== */
+.request-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-action {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  transition: background 0.2s ease;
+}
+
+.btn-approve {
+  background: var(--primary);
+}
+.btn-approve:hover {
+  background: #43a047;
+}
+
+.btn-reject {
+  background: var(--red);
+}
+.btn-reject:hover {
+  background: #c53030;
+}
+
+
+/* ===== Input pencarian ===== */
+.navbar input[type="text"] {
+  width: 250px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  margin: 0 20px; /* Tambahkan margin agar tidak terlalu mepet */
+}
+
+/* ===== User info kanan atas ===== */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-circle {
+  width: 38px;
+  height: 38px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 900px) {
+  /* Ubah body menjadi kolom pada layar kecil */
+  body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    flex-shrink: unset;
+  }
+  /* Hapus margin-left pada main */
+  .main {
+    margin-left: 0;
+  }
+  
+  /* Sesuaikan padding konten */
+  .content-area {
+    padding: 20px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: auto;
+  }
+
+  .navbar input[type="text"] {
+    width: 100%;
+    margin: 0;
+  }
+  
+  .request-details {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.status-indicator.rejected {
+  color: var(--red);
+}
+
+.rejected-item .alert-box {
+  background: #fee2e2;
+  border: 1px solid var(--red);
+  color: var(--red);
+}

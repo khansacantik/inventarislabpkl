@@ -1,0 +1,207 @@
+/* =========================================================
+   RIWAYAT PEMINJAMAN - AS Inventaris
+   Versi: Navbar putih & teks hitam
+   ========================================================= */
+
+/* ====== WARNA GLOBAL ====== */
+:root {
+  --primary: #4CAF50;
+  --dark-bg: #1d2939;
+  --light-bg: #f4f6fa;
+  --text-dark: #333;
+  --card-bg: #fff;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --blue: #3b82f6;
+}
+
+/* ====== RESET DASAR ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--light-bg);
+  color: var(--text-dark);
+  display: flex;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   NAVBAR ATAS
+   ========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 250px; /* menyesuaikan lebar sidebar */
+  right: 0;
+  height: 70px;
+  background-color: #ffffff; /* ubah jadi putih */
+  color: var(--text-dark); /* teks jadi hitam */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.navbar h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* Input search */
+#search {
+  width: 300px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  background: #f9fafb;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+/* User info */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-circle {
+  width: 35px;
+  height: 35px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================================
+   KONTEN UTAMA
+   ========================================================= */
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  margin-top: 80px;
+  padding: 30px 40px;
+  overflow-y: auto;
+  background: var(--light-bg);
+}
+
+/* =========================================================
+   FILTER STATUS
+   ========================================================= */
+.filter-status {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* =========================================================
+   LIST RIWAYAT PEMINJAMAN
+   ========================================================= */
+.riwayat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.riwayat-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+}
+
+.riwayat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.status-tag {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.status-tag.pending {
+  background: var(--yellow);
+}
+.status-tag.approved {
+  background: var(--primary);
+}
+.status-tag.rejected {
+  background: var(--red);
+}
+.status-tag.selesai {
+  background: var(--blue);
+}
+
+/* =========================================================
+   DETAIL ITEM
+   ========================================================= */
+.riwayat-body {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.riwayat-body div {
+  flex-basis: 48%;
+}
+
+.riwayat-body p {
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .navbar {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+    margin-top: 80px;
+    padding: 20px;
+  }
+
+  .riwayat-body {
+    flex-direction: column;
+  }
+}
